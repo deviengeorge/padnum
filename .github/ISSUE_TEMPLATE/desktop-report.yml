@@ -1,0 +1,20 @@
+name: Desktop report
+description: Tell us whether padnum works on your desktop (success reports welcome)
+title: "[desktop] "
+body:
+  - type: input
+    attributes: {label: Distro and desktop, placeholder: "Ubuntu 26.04, GNOME, Wayland"}
+    validations: {required: true}
+  - type: checkboxes
+    attributes:
+      label: What works
+      options:
+        - label: Installer finished
+        - label: Holding the key shows the overlay
+        - label: Digits arrive in other apps
+        - label: Volume and brightness sliders
+  - type: textarea
+    attributes:
+      label: Log
+      description: "Output of: journalctl --user -u padnum -n 50"
+      render: shell

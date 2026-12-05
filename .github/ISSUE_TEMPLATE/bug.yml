@@ -1,0 +1,11 @@
+name: Bug
+description: Something broke
+body:
+  - type: textarea
+    attributes: {label: What happened, description: Steps, expected result, actual result}
+    validations: {required: true}
+  - type: input
+    attributes: {label: Distro and desktop}
+    validations: {required: true}
+  - type: textarea
+    attributes: {label: Log, description: "journalctl --user -u padnum -n 50", render: shell}
