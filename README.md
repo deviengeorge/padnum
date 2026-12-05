@@ -5,7 +5,11 @@
 Your laptop touchpad as a **numpad** with **volume** and **brightness** sliders.
 Hold a key, tap digits, release. Linux only.
 
-<img src="docs/numpad.png" width="420" alt="padnum overlay with sliders and numpad">
+<img src="docs/hero.png" alt="Laptop showing the padnum overlay over a spreadsheet, finger on the 5 zone of the touchpad">
+
+<img src="docs/steps.png" alt="Hold Caps Lock, tap digits, release">
+
+<sub>Illustrations. The overlay in them is rendered by padnum itself.</sub>
 
 ## Install
 
@@ -17,6 +21,8 @@ The installer uses `sudo` for packages, for adding you to the `input` group, and
 Read [install.sh](install.sh) first if you like.
 
 ## Use
+
+<img src="docs/numpad.png" width="420" alt="padnum overlay with sliders and numpad">
 
 1. Hold **Caps Lock** (about ¼ second). The overlay appears and the cursor freezes.
 2. Tap digits, or drag the two sliders.

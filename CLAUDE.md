@@ -6,6 +6,7 @@ Touchpad as numpad + volume/brightness sliders on Linux. One file: `padnum.py` (
 
 - Test: `./test_padnum.py`
 - Re-render README images: `./scripts/screenshots.py`
+- Re-render mockups (after screenshots): `~/.venvs/playwright/bin/python scripts/mockups.py`, or any Python with Playwright
 - Local install from this checkout: `PADNUM_SRC="$PWD" PADNUM_NO_DEPS=1 sh install.sh`
 - Apply code changes: `systemctl --user restart padnum`
 

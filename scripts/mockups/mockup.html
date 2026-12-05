@@ -1,0 +1,113 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0 }
+  body { font-family: Inter, "Noto Sans", sans-serif; color: #17171a }
+  .shot { position: relative; overflow: hidden }
+
+  #hero { width: 1600px; height: 1180px; background: #e9e4da }
+  #social { width: 1280px; height: 640px; background: #e9e4da }
+  h1 { font-size: 64px; letter-spacing: -2px; line-height: 1.05 }
+  p { font-size: 24px; color: #5d5a53; margin-top: 14px }
+  #hero header { position: absolute; top: 60px; left: 0; right: 0; text-align: center }
+
+  .laptop { position: absolute; width: 1100px; height: 880px }
+  #hero .laptop { left: 250px; top: 250px }
+  #social .laptop { left: 575px; top: 62px; transform: scale(.6); transform-origin: 0 0 }
+  .lid { position: absolute; left: 90px; top: 0; width: 920px; height: 548px; background: #0c0c0d; border-radius: 22px 22px 6px 6px; padding: 18px }
+  .screen { position: relative; width: 100%; height: 100%; background: #fbfaf7; border-radius: 6px; overflow: hidden }
+  .bar { height: 36px; background: #efede7; border-bottom: 1px solid #ddd9d0; font-size: 13px; line-height: 36px; padding-left: 16px; color: #77736a }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums }
+  td, th { border: 1px solid #e4e0d7; padding: 8px 16px; text-align: left; font-weight: 400 }
+  th { color: #8a867d; font-size: 12px }
+  td:nth-child(n+2) { text-align: right }
+  .typing { outline: 2px solid #d98a14; outline-offset: -2px }
+  .typing::after { content: ""; display: inline-block; width: 1.5px; height: 16px; background: #17171a; vertical-align: -3px; margin-left: 2px }
+  .overlay { position: absolute; width: 396px; left: 244px; bottom: 12px; border-radius: 12px; box-shadow: 0 18px 40px #0005 }
+
+  .deck { position: absolute; left: 0; top: 546px; width: 1100px; height: 320px; background: linear-gradient(#c9c6c0, #b9b6b0); border-radius: 8px 8px 30px 30px; box-shadow: 0 30px 50px -20px #0006 }
+  .keys { position: absolute; left: 130px; top: 18px; width: 840px; display: grid; gap: 6px }
+  .row { display: flex; gap: 6px; height: 24px }
+  .row i { flex: 1; background: #1c1c1e; border-radius: 4px; font: 9px/24px sans-serif; color: #999; font-style: normal; padding-left: 6px }
+  .row i.caps { flex: 1.8; background: #f5a83b; color: #17171a; font-weight: 700 }
+  .row i.w { flex: 2 } .row i.space { flex: 6 }
+  .pad { position: absolute; left: 345px; top: 168px; width: 410px; height: 140px; border-radius: 10px; background: #aeaba5; border: 1px solid #9a978f; overflow: hidden }
+  .pad span { position: absolute; background: #0002 }
+  .v { top: 0; bottom: 0; width: 1px } .h { left: 30%; right: 0; height: 1px }
+  .finger { position: absolute; left: 56.25%; top: 37.5%; width: 34px; height: 34px; margin: -17px; border-radius: 50%; background: #f5a83b; box-shadow: 0 0 0 9px #f5a83b44 }
+
+  #social .copy { position: absolute; left: 70px; top: 175px; width: 480px }
+  #social .copy img { width: 84px; margin-bottom: 20px }
+  #social h1 { font-size: 76px }
+
+  #steps { width: 1600px; height: 560px; background: #131314; color: #e8e6de; display: grid; grid-template-columns: repeat(3, 1fr) }
+  .step { padding: 56px 48px; border-right: 1px solid #2c2c30; display: flex; flex-direction: column }
+  .step b { font-size: 36px; letter-spacing: -.5px }
+  .step p { color: #85827d; font-size: 20px }
+  .art { flex: 1; display: flex; align-items: center; justify-content: center }
+  .cap { width: 260px; height: 130px; border-radius: 16px; background: #252527; padding: 22px; font-size: 24px; box-shadow: 0 10px 0 #060607 }
+  .cap.down { background: #f5a83b; color: #131314; transform: translateY(8px); box-shadow: 0 2px 0 #060607 }
+  .art img { width: 420px }
+</style>
+
+<section class="shot" id="hero">
+  <header><h1>Your touchpad is a numpad.</h1><p>Hold Caps Lock, tap, release. Volume and brightness included.</p></header>
+</section>
+
+<section class="shot" id="steps">
+  <div class="step"><b>1. Hold</b><p>Caps Lock, a quarter of a second.</p><div class="art"><div class="cap down">caps lock</div></div></div>
+  <div class="step"><b>2. Tap</b><p>Digits go to the app you are in.</p><div class="art"><img src="../../docs/numpad.png"></div></div>
+  <div class="step"><b>3. Release</b><p>Overlay gone, cursor back.</p><div class="art"><div class="cap">caps lock</div></div></div>
+</section>
+
+<section class="shot" id="social">
+  <div class="copy"><img src="../../assets/padnum.svg"><h1>padnum</h1><p>Your laptop touchpad as a numpad, with volume and brightness sliders. For Linux.</p></div>
+</section>
+
+<template id="laptop">
+  <div class="laptop">
+    <div class="lid"><div class="screen">
+      <div class="bar">expenses.ods</div>
+      <table>
+        <tr><th>Item</th><th>Qty</th><th>Price</th><th>Total</th></tr>
+        <tr><td>USB-C cable</td><td>2</td><td>180.00</td><td>360.00</td></tr>
+        <tr><td>Notebook</td><td>5</td><td>45.50</td><td>227.50</td></tr>
+        <tr><td>Desk lamp</td><td>1</td><td>620.00</td><td>620.00</td></tr>
+        <tr><td>Coffee beans</td><td>3</td><td class="typing">415</td><td></td></tr>
+        <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+        <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+      </table>
+      <img class="overlay" src="../../docs/numpad.png">
+    </div></div>
+    <div class="deck">
+      <div class="keys"></div>
+      <div class="pad">
+        <span class="v" style="left:15%"></span><span class="v" style="left:30%"></span>
+        <span class="v" style="left:47.5%"></span><span class="v" style="left:65%"></span><span class="v" style="left:82.5%"></span>
+        <span class="h" style="top:25%"></span><span class="h" style="top:50%"></span><span class="h" style="top:75%"></span>
+        <div class="finger"></div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+  for (const id of ["hero", "social"])
+    document.getElementById(id).append(document.getElementById("laptop").content.cloneNode(true));
+  const rows = [["esc","1","2","3","4","5","6","7","8","9","0","-","=","+backspace"],
+                ["+tab","q","w","e","r","t","y","u","i","o","p","[","]","\\"],
+                ["*caps lock","a","s","d","f","g","h","j","k","l",";","'","+enter"],
+                ["+shift","z","x","c","v","b","n","m",",",".","/","+shift"],
+                ["ctrl","fn","super","alt","_","alt","ctrl","←","↓","→"]];
+  for (const deck of document.querySelectorAll(".keys"))
+    for (const row of rows) {
+      const r = deck.appendChild(Object.assign(document.createElement("div"), {className: "row"}));
+      for (let k of row) {
+        const el = r.appendChild(document.createElement("i"));
+        if (k[0] === "+" && k.length > 1) { el.className = "w"; k = k.slice(1) }
+        if (k[0] === "*" && k.length > 1) { el.className = "caps"; k = k.slice(1) }
+        if (k === "_") { el.className = "space"; k = "" }
+        el.textContent = k;
+      }
+    }
+</script>
